@@ -59,6 +59,25 @@ npm run dev
 
 Use `npm run build` before checking production assets.
 
+## GitHub setup
+
+The Windows bootstrap also checks for GitHub CLI and installs it with `winget` when missing.
+
+For repository creation or pushing:
+
+```powershell
+gh auth login --hostname github.com --git-protocol https --web
+gh repo create coolmukul/UCAT-Questionaire --public --license MIT --source . --remote origin --push
+```
+
+Before pushing to an existing repository, verify the remote and branch:
+
+```powershell
+git remote -v
+git status
+git push -u origin main
+```
+
 ## Architecture
 
 - `src/` contains the React application.

@@ -34,6 +34,12 @@ function Get-CommandPath {
   return (Get-Command $Name -ErrorAction SilentlyContinue | Select-Object -First 1).Source
 }
 
+if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+  Write-Host 'GitHub CLI was not found. Installing GitHub CLI with winget...'
+  winget install --id GitHub.cli --exact --accept-package-agreements --accept-source-agreements
+  Refresh-EnvironmentPath
+}
+
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
   throw 'winget is required to install Node.js and Python. Install App Installer from Microsoft Store, reopen the terminal, and rerun npm run setup:windows.'
 }
