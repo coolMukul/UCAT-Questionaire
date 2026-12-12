@@ -38,6 +38,15 @@ npm run dev
 
 Use `npm run build` for a production build and `npm start` to serve the built application and API together.
 
+## PDF text extraction
+
+Install the Python PDF dependency and extract a PDF:
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/pdf_to_json.py "C:\path\to\workbook.pdf" -o "C:\path\to\workbook.extracted.json"
+```
+
 ## Repository automation skill
 
 The project-level [UCAT repository setup skill](.github/skills/ucat-repository/SKILL.md) tells GitHub Copilot coding agents how to clone, install, build, start, verify, and extend this repository.

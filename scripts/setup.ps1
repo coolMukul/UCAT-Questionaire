@@ -90,9 +90,9 @@ if (-not $pythonCommand) {
 
 if ($pythonCommand) {
   if ($pythonCommand -match '(?i)(^|\\)py\.exe$') {
-    & py -m pip install --user pypdf pymupdf
+    & py -m pip install --user -r requirements.txt
   } else {
-    & python -m pip install --user pypdf pymupdf
+    & python -m pip install --user -r requirements.txt
   }
 } else {
   Write-Warning 'Python remains unavailable on PATH. PDF conversion may require a manual Python installation and terminal restart.'

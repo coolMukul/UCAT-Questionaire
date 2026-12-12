@@ -25,5 +25,17 @@ if (!existsSync(path.resolve(process.cwd(), 'package.json'))) {
 }
 
 await run(npmCommand, ['install']);
+
+const pythonCommands = process.platform === 'win32'
+  ? ['py', '-m', 'pip', 'install', '--user', '-r', 'requirements.txt']
+  : ['python3', '-m', 'pip', 'install', '--user', '-r', 'requirements.txt'];
+
+await run(pythonCommands[0], pythonCommands.slice(1)).catch((error) => {
+  throw new Error(
+    `${error.message}\nPython and pip are required for PDF extraction. ` +
+    'On Windows, run npm run setup:windows; otherwise install Python 3 and rerun npm run setup.',
+  );
+});
+
 await run(npmCommand, ['run', 'build']);
 await run(npmCommand, ['run', 'dev']);

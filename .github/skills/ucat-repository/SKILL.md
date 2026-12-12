@@ -85,6 +85,18 @@ git push -u origin main
 - `server/database.js` owns SQLite schema initialization and migrations.
 - `data/` contains the local SQLite database and is machine-local; do not commit database files.
 - `scripts/setup.mjs` provides first-run dependency installation and startup automation.
+- `scripts/pdf_to_json.py` extracts PDF text by page for later questionnaire conversion.
+
+## PDF extraction
+
+Install `pypdf` and extract a source PDF:
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/pdf_to_json.py "C:\path\to\workbook.pdf" -o "C:\path\to\workbook.extracted.json"
+```
+
+The output is a JSON object containing `source`, `pageCount`, and a `pages` array. It does not create the application's questionnaire JSON; feed the extracted pages to the repository's conversion prompt or an approved PDF-aware model.
 
 ## Repository conventions
 
